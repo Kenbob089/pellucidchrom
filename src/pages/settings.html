@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src pellucid://app pellucid://settings; style-src pellucid://app pellucid://settings 'unsafe-inline';">
+  <title>Settings</title>
+  <link rel="stylesheet" href="pellucid://app/glass.css">
+  <link rel="stylesheet" href="pellucid://settings/page.css">
+  <style>
+    body { padding: 40px 24px 60px; display: flex; justify-content: center; }
+    main { width: min(640px, 100%); }
+    h1 { font-size: 28px; font-weight: 600; margin: 0 0 20px; }
+    .card { padding: 6px 20px; margin-bottom: 18px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 0.5px solid var(--hairline); }
+    .row:last-child { border-bottom: 0; }
+    .row .l b { display: block; font-weight: 500; font-size: 14px; } .row .l span { font-size: 12px; color: var(--ink-2); }
+    select, .seg { font: 13px var(--font); }
+    select { height: 30px; border-radius: 8px; border: 0; padding: 0 8px; background: var(--btn-hover); color: var(--ink); }
+    .seg { display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--btn-hover); }
+    .seg button { border: 0; background: transparent; height: 26px; padding: 0 12px; border-radius: 7px; color: var(--ink-2); }
+    .seg button.on { background: var(--tab-active); color: var(--ink); box-shadow: var(--shadow-1); }
+    .walls { display: flex; gap: 10px; }
+    .wall { width: 38px; height: 38px; border-radius: 10px; border: 0; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,.2); }
+    .wall.on { outline: 3px solid var(--accent); outline-offset: 2px; }
+    input[type=range] { width: 160px; }
+    .btn { height: 30px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--btn-hover); color: var(--ink); font-size: 13px; }
+    .btn:hover { background: var(--btn-press); } .btn.danger { color: var(--danger); }
+    .switch { width: 42px; height: 26px; border-radius: 13px; border: 0; background: var(--btn-press); position: relative; transition: background .15s; }
+    .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .15s; }
+    .switch.on { background: #30d158; } .switch.on::after { transform: translateX(16px); }
+    #about { font-size: 12px; color: var(--ink-2); text-align: center; margin-top: 8px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Settings</h1>
+  <section class="card">
+    <div class="row"><div class="l"><b>Appearance</b><span>Follow the system or force a theme</span></div><div class="seg" id="theme"><button data-v="system">System</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+    <div class="row"><div class="l"><b>New Tab background</b></div><div class="walls" id="walls"></div></div>
+    <div class="row"><div class="l"><b>Glass intensity</b><span>Strength of frosted surfaces on internal pages</span></div><input type="range" id="glass" min="0" max="100"></div>
+  </section>
+  <section class="card">
+    <div class="row"><div class="l"><b>Search engine</b></div><select id="engine"></select></div>
+    <div class="row"><div class="l"><b>Reopen windows on launch</b><span>Restore tabs from your last session</span></div><button class="switch" id="restore" aria-label="Reopen windows on launch"></button></div>
+    <div class="row"><div class="l"><b>Default browser</b><span>Use Pellucid for web links</span></div><button class="btn" id="default">Make Default</button></div>
+    <div class="row"><div class="l"><b>History</b><span>Remove all visited sites</span></div><button class="btn danger" id="clear">Clear History…</button></div>
+  </section>
+  <div id="about"></div>
+</main>
+<script src="pellucid://app/common.js"></script>
+<script src="pellucid://settings/settings.js"></script>
+</body>
+</html>

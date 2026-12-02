@@ -1,0 +1,95 @@
+html, body { background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; cursor: default; }
+body.fallback { background: var(--chrome-fallback); }
+#app { height: 100%; display: flex; flex-direction: column; background: var(--chrome-bg); }
+body.fallback #app { background: transparent; }
+
+/* ---------- toolbar ---------- */
+#toolbar {
+  height: 52px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  -webkit-app-region: drag;
+}
+#toolbar > * { -webkit-app-region: no-drag; }
+body.mac #toolbar { padding-left: 84px; }           /* room for the native traffic lights */
+body.mac.fullscreen #toolbar { padding-left: 12px; }
+.group { display: flex; align-items: center; gap: 2px; }
+#omni { flex: 1; display: flex; justify-content: center; min-width: 0; }
+
+.btn {
+  width: 30px; height: 28px; border: 0; border-radius: 8px; background: transparent;
+  display: grid; place-items: center; color: var(--ink-2); cursor: default; padding: 0;
+}
+.btn:hover:not(:disabled) { background: var(--btn-hover); color: var(--ink); }
+.btn:active:not(:disabled) { background: var(--btn-press); }
+.btn:disabled { opacity: 0.35; }
+.btn.on { color: var(--accent); }
+.btn.small { width: 24px; height: 24px; border-radius: 6px; }
+.btn.dl-active { color: var(--accent); }
+
+/* ---------- window controls, always on the LEFT ---------- */
+#lights { display: none; gap: 8px; align-items: center; padding: 0 4px 0 2px; margin-right: 4px; }
+body.custom-lights #lights { display: flex; }
+.light {
+  width: 13px; height: 13px; border-radius: 50%; border: 0; padding: 0; display: grid; place-items: center;
+  color: rgba(0, 0, 0, 0.55); box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.22);
+}
+.light svg { width: 9px; height: 9px; stroke-width: 2.2; }
+.light.close { background: #ff5f57; } .light.min { background: #febc2e; } .light.max { background: #28c840; }
+body.blurred .light { background: #8a8d93; opacity: 0.55; }
+.light:hover { filter: brightness(1.08); }
+.light:active { filter: brightness(0.88); }
+
+/* ---------- address pill ---------- */
+#pill {
+  position: relative; width: min(560px, 100%); height: 30px; margin: 0; display: flex; align-items: center; gap: 6px;
+  padding: 0 4px 0 10px; border-radius: 10px; background: var(--pill-bg); box-shadow: inset 0 0 0 0.5px var(--pill-border), var(--shadow-1);
+  transition: width .18s ease, box-shadow .18s ease; overflow: hidden;
+}
+#pill:focus-within { width: min(720px, 100%); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 0 0 0.5px var(--accent); }
+#sec { display: grid; place-items: center; color: var(--ink-3); flex: none; }
+#sec.insecure { color: var(--danger); }
+#addr {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 13px/1 var(--font); color: var(--ink);
+  text-align: center; text-overflow: ellipsis; user-select: text; -webkit-user-select: text;
+}
+#addr:focus { text-align: left; }
+#addr::placeholder { color: var(--ink-3); }
+#progress { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent); opacity: 0; }
+#pill.loading #progress { opacity: 1; width: 70%; animation: load 1.6s ease-in-out infinite; }
+@keyframes load { 0% { margin-left: -30%; width: 30%; } 100% { margin-left: 100%; width: 30%; } }
+
+/* ---------- tabs ---------- */
+#tabbar { height: 36px; flex: none; padding: 0 12px 6px; display: flex; }
+body.mac #tabbar, body.custom-lights #tabbar { padding-left: 12px; }
+#tabs { flex: 1; display: flex; gap: 4px; min-width: 0; }
+.tab {
+  position: relative; flex: 1 1 0; max-width: 240px; min-width: 40px; height: 28px; border-radius: 8px;
+  display: flex; align-items: center; gap: 6px; padding: 0 8px; color: var(--ink-2); font-size: 12px; overflow: hidden;
+}
+.tab:hover { background: var(--tab-hover); }
+.tab.active { background: var(--tab-active); color: var(--ink); box-shadow: var(--shadow-1); }
+.tab.drop-before::before, .tab.drop-after::after { content: ""; position: absolute; top: 4px; bottom: 4px; width: 2px; background: var(--accent); border-radius: 1px; }
+.tab.drop-before::before { left: 0; } .tab.drop-after::after { right: 0; }
+.tab .fav { width: 14px; height: 14px; flex: none; display: grid; place-items: center; color: var(--ink-3); }
+.tab .fav img { width: 14px; height: 14px; border-radius: 3px; }
+.tab .spin { width: 12px; height: 12px; border: 1.6px solid var(--ink-3); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tab .title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.tab .aud, .tab .x { width: 18px; height: 18px; border: 0; border-radius: 5px; background: transparent; flex: none; display: grid; place-items: center; color: var(--ink-2); padding: 0; }
+.tab .x { opacity: 0; } .tab:hover .x, .tab.active .x { opacity: .7; }
+.tab .x:hover, .tab .aud:hover { background: var(--btn-hover); opacity: 1; }
+.tab.narrow .title, .tab.narrow .aud { display: none; }
+.tab.narrow:not(.active) .x { display: none; }
+
+/* ---------- find bar ---------- */
+#findbar { height: 40px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px 6px; }
+#findbar[hidden] { display: none; }
+#find-in { width: 280px; height: 28px; border: 0; outline: 0; border-radius: 8px; padding: 0 10px; background: var(--pill-bg); color: var(--ink); font: 13px var(--font); box-shadow: inset 0 0 0 0.5px var(--pill-border); user-select: text; -webkit-user-select: text; }
+#find-in:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 0 0 0.5px var(--accent); }
+#find-count { font-size: 12px; color: var(--ink-2); min-width: 64px; }
+.done { margin-left: auto; border: 0; border-radius: 8px; height: 28px; padding: 0 12px; background: var(--btn-hover); font-size: 12px; }
+.done:hover { background: var(--btn-press); }
+
+body.private #app { background: color-mix(in srgb, var(--chrome-bg) 70%, #3b2a66); }
+body.private.fallback { background: #2b2540; }
+#toolbar .badge { display: none; }
+body.private #sec::after { content: "Private"; margin-left: 6px; font-size: 11px; color: #b79cff; }

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src pellucid://app pellucid://error; style-src pellucid://app pellucid://error 'unsafe-inline';">
+  <title>Can’t open page</title>
+  <link rel="stylesheet" href="pellucid://app/glass.css">
+  <link rel="stylesheet" href="pellucid://error/page.css">
+  <style>
+    body { display: grid; place-items: center; padding: 24px; }
+    .card { max-width: 460px; padding: 34px 36px; text-align: center; }
+    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+    p { margin: 0 0 6px; color: var(--ink-2); line-height: 1.45; word-break: break-word; }
+    code { font-size: 12px; color: var(--ink-3); }
+    button { margin-top: 18px; height: 34px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 13px; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="h">Can’t open the page</h1>
+    <p id="p"></p>
+    <code id="c"></code><br>
+    <button id="retry">Try Again</button>
+  </div>
+  <script src="pellucid://app/common.js"></script>
+  <script src="pellucid://error/error.js"></script>
+</body>
+</html>

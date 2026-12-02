@@ -1,0 +1,24 @@
+html, body { background: transparent; overflow: hidden; }
+#panel {
+  height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 10px;
+  background: var(--chrome-bg); box-shadow: inset 0 0 0 0.5px var(--hairline); font-size: 13px;
+}
+body.fallback #panel { background: var(--chrome-fallback); }
+#seg { display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: var(--btn-hover); }
+#seg button { flex: 1; height: 26px; border: 0; border-radius: 7px; background: transparent; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: var(--ink-2); }
+#seg button.on { background: var(--tab-active); color: var(--ink); box-shadow: var(--shadow-1); }
+#q { height: 28px; border: 0; outline: 0; border-radius: 8px; padding: 0 10px; background: var(--pill-bg); color: var(--ink); font: 13px var(--font); box-shadow: inset 0 0 0 0.5px var(--pill-border); }
+#q:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 0 0 0.5px var(--accent); }
+#list { flex: 1; overflow-y: auto; margin: 0 -4px; padding: 0 4px; }
+.row { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; }
+.row:hover { background: var(--tab-hover); }
+.row .t { flex: 1; min-width: 0; }
+.row .n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .u { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 11px; color: var(--ink-2); }
+.row .x { width: 20px; height: 20px; border: 0; border-radius: 5px; background: transparent; color: var(--ink-2); opacity: 0; display: grid; place-items: center; padding: 0; }
+.row:hover .x { opacity: 1; } .row .x:hover { background: var(--btn-hover); }
+.letter { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; flex: none; font-size: 11px; font-weight: 600; color: #fff; }
+.empty { text-align: center; color: var(--ink-3); padding: 32px 8px; font-size: 12px; }
+.day { font-size: 11px; font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; padding: 10px 8px 4px; }
+#clear { height: 28px; border: 0; border-radius: 8px; background: var(--btn-hover); color: var(--ink); font-size: 12px; }
+#clear:hover { background: var(--btn-press); }

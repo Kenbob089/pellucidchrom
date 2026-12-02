@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:;">
+  <title>Pellucid</title>
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="chrome.css">
+</head>
+<body>
+  <div id="app">
+    <header id="toolbar">
+      <div id="lights" aria-label="Window controls"></div>
+      <div class="group" id="nav-left">
+        <button class="btn" id="b-sidebar" title="Show sidebar"></button>
+        <button class="btn" id="b-back" title="Back"></button>
+        <button class="btn" id="b-forward" title="Forward"></button>
+      </div>
+      <div id="omni">
+        <form id="pill" autocomplete="off">
+          <span id="sec"></span>
+          <input id="addr" type="text" spellcheck="false" autocapitalize="off" placeholder="Search or enter website name" aria-label="Address and search">
+          <button type="button" class="btn small" id="b-reload" title="Reload"></button>
+          <div id="progress"></div>
+        </form>
+      </div>
+      <div class="group" id="nav-right">
+        <button class="btn" id="b-star" title="Bookmark this page"></button>
+        <button class="btn" id="b-dl" title="Downloads"></button>
+        <button class="btn" id="b-new" title="New tab"></button>
+        <button class="btn" id="b-menu" title="More"></button>
+      </div>
+    </header>
+    <nav id="tabbar"><div id="tabs"></div></nav>
+    <div id="findbar" hidden>
+      <input id="find-in" type="text" placeholder="Find in page" spellcheck="false">
+      <span id="find-count"></span>
+      <button class="btn small" id="find-prev" title="Previous"></button>
+      <button class="btn small" id="find-next" title="Next"></button>
+      <button class="done" id="find-done">Done</button>
+    </div>
+  </div>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

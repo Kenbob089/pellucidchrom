@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:;">
+  <title>Sidebar</title>
+  <link rel="stylesheet" href="glass.css">
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <aside id="panel">
+    <div id="seg">
+      <button data-mode="bookmarks" id="m-bookmarks"></button>
+      <button data-mode="history" id="m-history"></button>
+    </div>
+    <input id="q" type="search" placeholder="Search" spellcheck="false">
+    <div id="list"></div>
+    <button id="clear" hidden>Clear History</button>
+  </aside>
+  <script src="icons.js"></script>
+  <script src="sidebar.js"></script>
+</body>
+</html>
